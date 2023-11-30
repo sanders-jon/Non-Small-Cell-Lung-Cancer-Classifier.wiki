@@ -13,6 +13,7 @@ This project aims to address the challenges associated with cancer pre-screening
 
 The image set consists of approximately 1000 CT scan images depicting adenocarcinoma, large cell carcinoma, squamous cell carcinoma, or normal lung tissue. Each image is of grayscale appearance and depicts cross sectional anatomy of the interior chest wall. Cancer will be identified as white discolorations within the lungs, shown as the blackened areas inside the chest's perimeter. These images are unlikely to be verifiable for the presence of cancer and require domain specific knowledge. All verification of the data was conducted by comparison to sample images from medical journals but no definitive statement on the validity of the images can be made.
 
+### Label Data
 
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/Image%20set%20samples.png)
 
