@@ -67,7 +67,7 @@ Computing requirements for the tasks developed within this project are dependent
 
 
 
-Q&A
+## Q&A
 
 Can small cell lung cancers be detected using this model?
 - No. This model was trained on 4 common types of NSCLC found in CT imagery. For SCLC, the accepted method for diagnostic screening is Nuclear Magnetic Resonance. It is, however, possible for a model to be trained on NMRI image data.
