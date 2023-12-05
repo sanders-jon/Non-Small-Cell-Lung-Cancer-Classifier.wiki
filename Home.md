@@ -17,25 +17,48 @@ The image set consists of approximately 1000 CT scan images depicting adenocarci
 
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/Image%20set%20samples.png)
 
-
+The dataset consists of approximately 3,000 images for one of four classification types, Adenocarcinoma, Squamous Cell Carcinoma, Large Cell Carcinoma and normal lung tissue images. These can be found within the dataset zip file and which includes a pre-configured folder schema with three main folders are split for 70% training, 20% testing and 10% validation.
 
 
 ### File Size
 
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/file%20size%20histogram.png)
+
+To determine image preprocessing requirements, file size has been analyzed using python and the seaborn library. It can be seen that file sizes are _mostly_ uniform and less than 200 kilobytes. There are some outliers which are almost entirely composed of the 'normal' class as seen in the figure below. 
+
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/average%20file%20size%20per%20class.png)
+
+File size is correlated to increased height and width, given the images have the same color channel configuration. 
 
 ### File Dimensions
 
+An analysis of the file dimensions can help inform on what adjustments can be made during the data augmentation phase. Images are scaled down and various transformations are applied, such as cropping and shearing, to synthetically increase the diversity of the data set. If images vary sufficiently in height or length it may be wise to limit cropping on either axis to avoid removing regions of the image where cancer can occur. 
+
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/Image%20Height%20by%20Label.png)
+
+All three of the cancer CT-scan labels are uniform in size. Normal images vary more, but this is not concerning as any data augmentation is unlikely to remove regions of the image that could be deemed cancerous.
+
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/Image%20Width%20by%20Label.png)
+
+Height and width are mostly uniform with some outliers in the adenocarcinoma class. Adenocarcinoma is typically identified in the outer tissues in the lungs and excessive cropping of the images may remove affected regions of the sample. However, the number of images of outlying dimensions is very low and unlikely to make a significant impact on the number of false negative classifications.
+
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/image%20height%20and%20width.png)
+
+The majority of images are clustered together within a tight range, with few extreme outliers. Data augmentation will be used with limited image cropping. 
 
 ### Image Mode
 
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/image%20mode%20distribution.png)
+
+A distribution of the three color channel configurations seen in the data set shows images to primarily be RGBA and RGB and few L (Grayscale) images. Meta-data for image mode may be different from what is viewed on a monitor. Modern computer monitors can apply modification to an image before projection and may be hard to differentiate, as seen below.
+
+![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/Sample%20of%20Image%20color%20channels.png) 
+
+The monitor used during this analysis projected L type images in color and RGB/RGBA images with a greyscale appearance.
+
 ![](https://github.com/sanders-jon/Non-Small-Cell-Lung-Cancer-Classifier/blob/main/Images/Color%20Channel%20histogram.png)
 
+A histogram of the color channel arrays scraped from the meta data gives a clearer look at how colors are distributed in the samples. The color channel arrays are configured as (R, G, B, A), where each color is an integer value, 0 to 255. The presence of the alpha channel is a filter which sets the opacity of the image, allowing for CT scans to show more depth-wise detail in the image. 
 
 ### Model Architecture
 
@@ -77,6 +100,10 @@ Why was metadata extraction necessary?
 
 - Why was exploratory analysis only conducted on the training and validation data?
 Test data was not explored to reduce incidence of bias when determining model performance. Previewing test data may promote an unrealistic expectation for model performance.
+
+- Why use VGG-16?
+
+VGG-16 is more than capable for a multi-label classification task composed of only a few classes. This architecture may not be the most advanced (or interesting) but it makes up for that in simplicity and speed.
 
 
 
